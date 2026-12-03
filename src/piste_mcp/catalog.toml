@@ -1,0 +1,229 @@
+# Catalogue des API PISTE exposées par le serveur MCP.
+#
+# base_path : préfixe sur la passerelle (https://api.piste.gouv.fr ou https://sandbox-api.piste.gouv.fr),
+#             les chemins des spécifications (specs/<slug>.json) s'y ajoutent.
+# status    : confirmed = préfixe vérifié sur la passerelle de production le 03/12/2026 (réponse 400/405 sans jeton,
+#             404 pour un préfixe inconnu) et identique au basePath de la spécification publiée sur PISTE.
+# cpro_account : l'API exige l'en-tête cpro-account (compte technique Chorus Pro, variables PISTE_CPRO_LOGIN/PASSWORD).
+# quota     : limites locales optionnelles (per_second, per_minute, per_day, per_month) ; s'ajoutent à [defaults.quota].
+#
+# PISTE ne publie pas de quota chiffré : il est fixé par application (page « Consulter les quotas » de l'application).
+# Observé sur Légifrance et JUDILIBRE le 03/12/2026 via l'en-tête x-rate-limit : 20 à 40 requêtes/s et
+# 500 000 à 1 000 000 requêtes/jour restantes selon le compteur. Les valeurs ci-dessous restent prudentes.
+
+[defaults.quota]
+per_second = 10
+
+[global.quota]
+per_second = 20
+
+# ------------------------------------------------------------------ Droit et justice
+[apis.legifrance]
+name = "Légifrance"
+family = "DILA - droit"
+description = "Droit français consolidé : codes, lois et décrets, Journal officiel, jurisprudence (judiciaire, administrative, constitutionnelle), conventions collectives, CNIL, circulaires."
+base_path = "/dila/legifrance/lf-engine-app"
+status = "confirmed"
+docs = "https://piste.gouv.fr/images/cgu/DILA_Legifrance.pdf"
+aliases = ["lf", "dila"]
+
+[apis.judilibre]
+name = "JUDILIBRE"
+family = "Cour de cassation - jurisprudence"
+description = "Décisions de justice judiciaires en open data : Cour de cassation, cours d'appel, tribunaux judiciaires (recherche, texte intégral, export, taxonomie). 50 résultats par page, 10 000 au plus."
+base_path = "/cassation/judilibre/v1.0"
+status = "confirmed"
+docs = "https://github.com/Cour-de-cassation/judilibre-search"
+spec_url = "https://raw.githubusercontent.com/Cour-de-cassation/judilibre-search/dev/public/JUDILIBRE-public.json"
+
+[apis.justice_back]
+name = "Justice back"
+family = "Ministère de la Justice - justice.fr"
+description = "Contenus de justice.fr : lieux de justice et communes, numéros utiles, fiches DILA, simulateurs (pension alimentaire, aide juridictionnelle, saisie sur salaire) et leurs constantes."
+base_path = "/minju/v1/Justiceback"
+status = "confirmed"
+aliases = ["justice.fr", "justiceback"]
+
+# ------------------------------------------------------------------ Commande publique
+[apis.decp]
+name = "API DECP"
+family = "Commande publique"
+description = "Données essentielles de la commande publique (arrêté du 22 mars 2019) : publication, consultation et export des données des marchés et concessions."
+base_path = "/tncp/decp/v1"
+status = "confirmed"
+aliases = ["api decp"]
+
+[apis.dume_acheteurs]
+name = "DUME Acheteurs"
+family = "Commande publique - DUME"
+description = "Document unique de marché européen, profil acheteur : créer, compléter et publier des DUME acheteurs. POST / avec un champ « operation » et le bloc « plateforme »."
+base_path = "/dume/dumeA"
+status = "confirmed"
+docs = "https://communaute.chorus-pro.gouv.fr/documentation/dume-presentation-des-api-a-destination-des-profils-dacheteur/"
+
+[apis.dume_operateurs]
+name = "DUME Opérateurs Economiques"
+family = "Commande publique - DUME"
+description = "DUME côté opérateur économique (candidat) : créer, compléter, récupérer des DUME OE. POST / avec un champ « operation »."
+base_path = "/dume/dumeOE"
+status = "confirmed"
+docs = "https://communaute.chorus-pro.gouv.fr/documentation/dume-presentation-des-api-a-destination-des-profils-dacheteur/"
+aliases = ["dume oe", "dume operateurs economiques"]
+
+[apis.dume_donnees]
+name = "DUME Données"
+family = "Commande publique - DUME"
+description = "Données DUME : consultation des données des DUME. POST / avec un champ « operation »."
+base_path = "/dume/donnees"
+status = "confirmed"
+
+[apis.dume_metadonnees]
+name = "DUME Métadonnées"
+family = "Commande publique - DUME"
+description = "Métadonnées des DUME. POST / avec un champ « operation »."
+base_path = "/dume/metadonnees"
+status = "confirmed"
+
+[apis.dume_referentiels]
+name = "DUME Référentiels"
+family = "Commande publique - DUME"
+description = "Référentiels (listes de valeurs) du DUME. POST / avec un champ « operation »."
+base_path = "/dume/referentiels"
+status = "confirmed"
+
+[apis.dume_ecertis]
+name = "DUME E-Certis"
+family = "Commande publique - DUME"
+description = "Correspondance avec e-Certis (certificats et preuves exigés dans les marchés publics européens). POST / avec un champ « operation »."
+base_path = "/dume/ecertis"
+status = "confirmed"
+
+[apis.dume_attestations]
+name = "DUME Attestations"
+family = "Commande publique - DUME"
+description = "Attestations des opérateurs économiques (fiscales, sociales…) liées au DUME. POST / avec un champ « operation »."
+base_path = "/dume/attestations"
+status = "confirmed"
+
+# ------------------------------------------------------------------ Chorus Pro (facturation au secteur public)
+[apis.factures]
+name = "Factures"
+family = "Chorus Pro"
+description = "Factures Chorus Pro : déposer, envoyer, rechercher, consulter, traiter (valider, refuser, mettre à disposition) des factures fournisseurs et destinataires."
+base_path = "/cpro/factures"
+status = "confirmed"
+cpro_account = true
+spec_url = "https://raw.githubusercontent.com/betagouv/api_gouv_swaggers/master/swaggers/api-chorus-pro.json"
+
+[apis.factures_travaux]
+name = "FacturesTravaux"
+family = "Chorus Pro"
+description = "Factures de travaux Chorus Pro (fournisseur, maîtrise d'œuvre, maîtrise d'ouvrage) : envoi, complétion, validation, refus, recherche."
+base_path = "/cpro/facturesTravaux"
+status = "confirmed"
+cpro_account = true
+aliases = ["factures travaux"]
+
+[apis.engagements_juridiques]
+name = "EngagementJuridique"
+family = "Chorus Pro"
+description = "Engagements juridiques de l'État (bons de commande) : rechercher, consulter, récupérer états et types."
+base_path = "/cpro/engagementsJuridiques"
+status = "confirmed"
+cpro_account = true
+aliases = ["engagement juridique", "engagementsjuridiques"]
+
+[apis.engagements]
+name = "Engagements"
+family = "Chorus Pro"
+description = "Engagements déposés par les entités publiques à destination des fournisseurs : dépôt, pièces jointes, consultation, vérification d'existence."
+base_path = "/cpro/engagements/v1"
+status = "confirmed"
+cpro_account = true
+
+[apis.structures]
+name = "Structures"
+family = "Chorus Pro"
+description = "Structures Chorus Pro (entités publiques et privées) et leurs services : rechercher, consulter, connaître les paramètres de facturation d'un destinataire."
+base_path = "/cpro/structures"
+status = "confirmed"
+cpro_account = true
+
+[apis.transverses]
+name = "Transverses"
+family = "Chorus Pro"
+description = "Référentiels Chorus Pro (formats de flux, modes de dépôt, devises, pays, motifs…) et gestion des pièces jointes ; consultation des comptes rendus de dépôt."
+base_path = "/cpro/transverses"
+status = "confirmed"
+cpro_account = true
+
+[apis.utilisateurs]
+name = "Utilisateurs"
+family = "Chorus Pro"
+description = "Rattachements du compte technique : structures pour lesquelles l'utilisateur a un rattachement actif."
+base_path = "/cpro/utilisateurs"
+status = "confirmed"
+cpro_account = true
+
+[apis.organisations]
+name = "Référentiel des Organisations"
+family = "Chorus Pro"
+description = "Référentiel des organisations : rechercher et consulter structures, services, SIREN, coordonnées bancaires, pièces jointes ; créer des services. Recherches limitées à 10 000 résultats."
+base_path = "/cpro/organisations/v1"
+status = "confirmed"
+cpro_account = true
+aliases = ["referentiel des organisations", "organisations"]
+
+[apis.tickets]
+name = "Tickets"
+family = "Chorus Pro"
+description = "Tickets (sollicitations) Chorus Pro. Spécification non publiée dans le catalogue public : utiliser piste_call avec method + path (ex. /v1/...) ou installer la spec avec piste_install_spec."
+base_path = "/cpro/tickets"
+status = "confirmed (préfixe seulement)"
+cpro_account = true
+notes = "En-tête cpro-account supposé, comme les autres API Chorus Pro."
+
+# ------------------------------------------------------------------ Facturation électronique (PPF / G2B)
+[apis.annuaire_g2b]
+name = "Annuaire G2B API"
+family = "Facturation électronique - PPF"
+description = "Annuaire de la facturation électronique côté G2B : recherche par SIREN/SIRET, codes de routage, lignes d'adressage (norme AFNOR XP Z12-013)."
+base_path = "/g2b/annuaire/v1"
+status = "confirmed"
+cpro_account = true
+aliases = ["annuaire g2b"]
+
+[apis.annuaire_ppf]
+name = "Annuaire"
+family = "Facturation électronique - PPF"
+description = "Annuaire public du portail public de facturation (PPF) : lignes d'annuaire, SIREN/SIRET, codes de routage, plateformes agréées. En-tête optionnel PPF-Rattachements."
+base_path = "/ppf/annuaire-public/v1"
+status = "confirmed"
+aliases = ["annuaire public", "annuaire ppf"]
+
+[apis.g2b_flux]
+name = "API Dépôt flux G2B"
+family = "Facturation électronique - PPF"
+description = "Dépôt de flux de factures électroniques sur le PPF et suivi de leur traitement."
+base_path = "/g2b/flux/v1"
+status = "confirmed"
+cpro_account = true
+aliases = ["depot flux g2b", "dépôt flux"]
+
+[apis.g2b_reporting]
+name = "API E-Reporting G2B"
+family = "Facturation électronique - PPF"
+description = "Transmission des fichiers d'e-reporting (données de transaction et de paiement) au PPF."
+base_path = "/g2b/reporting/v1"
+status = "confirmed"
+cpro_account = true
+aliases = ["e-reporting", "ereporting"]
+
+[apis.g2b_factures]
+name = "API Recherche Factures G2B"
+family = "Facturation électronique - PPF"
+description = "Recherche et consultation de factures électroniques sur le PPF."
+base_path = "/g2b/factures/v1"
+status = "confirmed"
+cpro_account = true
+aliases = ["recherche factures g2b"]
