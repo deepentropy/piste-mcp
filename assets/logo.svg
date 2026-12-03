@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="440" height="128" viewBox="0 0 440 128" role="img" aria-labelledby="t">
+  <title id="t">piste-mcp (non officiel)</title>
+  <g style="mix-blend-mode:multiply">
+    <rect x="12" y="74" width="30" height="30" rx="4" fill="#EB5A3C" opacity="0.92"/>
+    <rect x="34" y="60" width="22" height="22" rx="3" fill="#F28466" opacity="0.75"/>
+    <rect x="46" y="40" width="30" height="30" rx="4" fill="#EB5A3C" opacity="0.85"/>
+    <rect x="70" y="28" width="20" height="20" rx="3" fill="#F6A58C" opacity="0.8"/>
+    <rect x="80" y="12" width="26" height="26" rx="4" fill="#E04A2E" opacity="0.92"/>
+    <rect x="22" y="96" width="14" height="14" rx="2" fill="#F6A58C" opacity="0.8"/>
+  </g>
+  <!-- liaisons « protocole » entre les blocs -->
+  <g stroke="#1F1F24" stroke-width="2.5" stroke-linecap="round" fill="none">
+    <path d="M27 89 L61 55 L93 25"/>
+  </g>
+  <g fill="#1F1F24">
+    <circle cx="27" cy="89" r="4.5"/>
+    <circle cx="61" cy="55" r="4.5"/>
+    <circle cx="93" cy="25" r="4.5"/>
+  </g>
+  <text x="124" y="84" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="56" letter-spacing="-1"><tspan font-weight="700" fill="#1F1F24">piste</tspan><tspan font-weight="400" fill="#E04A2E" dx="6">mcp</tspan></text>
+  <text x="127" y="110" font-family="'Segoe UI', 'Helvetica Neue', Arial, sans-serif" font-size="14" fill="#6B6B76" letter-spacing="1.5">SERVEUR MCP NON OFFICIEL</text>
+</svg>

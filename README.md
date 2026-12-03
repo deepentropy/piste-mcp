@@ -1,6 +1,10 @@
+<p align="center"><img src="assets/logo.svg" alt="piste-mcp" width="440"></p>
+
 # piste-mcp
 
 Serveur [MCP](https://modelcontextprotocol.io) qui donne à un modèle de langage (Claude, Codex, etc.) l'accès aux API de l'État publiées sur la plateforme [PISTE](https://piste.gouv.fr) : Légifrance, JUDILIBRE, Justice back, DECP, DUME, Chorus Pro et facturation électronique G2B/PPF. Il gère le jeton OAuth et les quotas d'appel.
+
+> **⚠️ Projet non officiel.** Ce serveur MCP est un projet indépendant. Il n'est ni produit, ni validé, ni soutenu par l'AIFE, la plateforme PISTE, la DILA, la Cour de cassation ou une autre administration. Le logo s'inspire librement de l'identité visuelle de PISTE et n'est pas un logo officiel. Les données restent soumises aux CGU de chaque API sur piste.gouv.fr.
 
 ---
 
@@ -15,8 +19,9 @@ Rien ne fonctionne tant que ces étapes ne sont pas faites sur le site de PISTE.
 
 ### 1.2 Accepter les conditions générales (CGU) des API
 
-1. Dans le menu du haut, ouvrir la page des **CGU API**.
-2. Accepter les CGU de chaque API que l'on veut utiliser (on peut toutes les accepter).
+1. Menu **API** → **Consentement CGU API**.
+2. Dans la liste, cocher la case **Consentement CGU** de chaque API voulue (on peut toutes les cocher).
+3. Cliquer sur le bouton **Valider mes choix CGU**.
 
 Une API dont les CGU ne sont pas acceptées n'apparaît pas dans la liste de l'étape 1.4.
 
@@ -30,8 +35,8 @@ Une API dont les CGU ne sont pas acceptées n'apparaît pas dans la liste de l'�
 
 ### 1.4 Rattacher les API à l'application (étape souvent oubliée)
 
-1. Menu **Applications** → cliquer sur le nom de l'application → **Modifier l'application**.
-2. Dans la liste des API, **cocher chaque API** voulue (par exemple Légifrance, JUDILIBRE, API DECP…).
+1. Menu **Applications** → ouvrir l'application → cliquer sur le bouton **Modifier l'application**.
+2. Dans la liste des API, **sélectionner chaque API** voulue (par exemple Légifrance, JUDILIBRE, API DECP…).
 3. Cliquer sur **Appliquer les modifications**, puis attendre quelques minutes.
 
 Accepter les CGU ne suffit pas. Sans cette étape, le jeton est bien délivré mais chaque appel renvoie **HTTP 403 Forbidden**.
@@ -196,3 +201,7 @@ Les spécifications de `specs/` proviennent du portail PISTE (récupérées le 0
 - **Justice back** renvoie HTTP 500 sur les points d'accès testés le 03/12/2026. Le problème semble venir du serveur, sans certitude.
 - La passerelle PISTE renvoie **403** à la fois pour une API non autorisée et pour un chemin inexistant.
 - Les API Chorus Pro et G2B n'ont pas été testées avec un compte technique.
+
+## Avertissement
+
+Projet indépendant et non officiel, fourni sans garantie. « PISTE », « Légifrance », « JUDILIBRE » et « Chorus Pro » sont des services de l'administration française cités uniquement pour décrire les API utilisées.
